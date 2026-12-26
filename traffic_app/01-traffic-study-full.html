@@ -1054,6 +1054,22 @@
         .feedback-primary { font-size: min(calc(var(--m) * 15), 22px); }
         .feedback-secondary { font-size: min(calc(var(--m) * 13), 19px); }
 
+        /* 題目和選項是中文加越南文，字比單語時小一點 */
+        .middle-area:not(.show-guide) { padding-left: calc(var(--u) * 11); padding-right: calc(var(--u) * 11); }
+        .word-text, .has-sign .word-text { font-size: min(calc(var(--m) * 17), 27px); line-height: 1.25; text-wrap: wrap; }
+        .word-text .reflect-vi { font-size: min(calc(var(--m) * 16), 25px); line-height: 1.25; }
+        .question-image { width: calc(var(--m) * 92); height: calc(var(--m) * 92); margin-right: calc(var(--m) * 9); }
+        .speaker-btn { width: calc(var(--m) * 28); height: calc(var(--m) * 28); }
+        .option-btn { padding: calc(var(--m) * 5) calc(var(--m) * 8); gap: calc(var(--m) * 7); }
+        .options-grid { gap: calc(var(--m) * 7); }
+        .opt-letter { width: calc(var(--m) * 22); height: calc(var(--m) * 22); font-size: min(calc(var(--m) * 12), 18px); }
+        .opt-text { font-size: min(calc(var(--m) * 13.5), 21px); line-height: 1.22; }
+        .opt-text .reflect-vi { font-size: min(calc(var(--m) * 14), 21px); font-weight: 600; line-height: 1.22; }
+        .metacognitive-box { margin-top: calc(var(--m) * 7); padding: calc(var(--m) * 6) calc(var(--m) * 10); font-size: min(calc(var(--m) * 15), 23px); line-height: 1.3; }
+        .hint-vi { font-size: min(calc(var(--m) * 14.5), 22px); }
+        .feedback-banner { margin-top: calc(var(--m) * 7); min-height: calc(var(--m) * 38); }
+        @media (orientation: portrait) { .board-area { height: min(calc(var(--u) * 207), calc(var(--vh) * 27)); } }
+
         /* 反思畫面：選項比一般題目小，中文和越南語各一行 */
         .reflecting .word-text { font-size: min(calc(var(--m) * 20), 30px); }
         .reflecting .word-text .reflect-vi { font-size: min(calc(var(--m) * 13.5), 20px); }
@@ -1064,7 +1080,7 @@
         .reflecting .opt-text { font-size: min(calc(var(--m) * 14), 20px); line-height: 1.25; }
         .reflecting .opt-text .reflect-vi { font-size: min(calc(var(--m) * 11.5), 17px); font-weight: 600; }
 
-        /* --- 同意書、前測、後測、問卷：獨立的測驗畫面 --- */
+        /* --- 前測、後測、問卷：獨立的測驗畫面 --- */
         #study { position: fixed; inset: 0; z-index: 1200; display: none; flex-direction: column; background: #f1f5f9; color: #0f172a; --q: 1px; }
         #study.open { display: flex; }
         .st-head { flex: none; background: #fff; border-bottom: 1px solid #cbd5e1; padding: calc(var(--q) * 9) 16px; }
@@ -1092,9 +1108,6 @@
         .st-ends div:last-child { text-align: right; }
         .st-ends .st-vi, .st-ends .st-zh { font-size: 14px; }
         .st-text { width: 100%; padding: 10px 12px; font-size: 16px; font-weight: 600; line-height: 1.4; color: inherit; background: #fff; border: 2px solid #94a3b8; border-radius: 12px; resize: none; user-select: text; -webkit-user-select: text; }
-        .st-doc p { margin-bottom: 10px; font-size: 16px; font-weight: 600; line-height: 1.55; }
-        .st-doc p[lang=zh-Hant] { color: #334155; }
-        .st-doc hr { border: 0; border-top: 1px solid #cbd5e1; margin: 14px 0; }
         .st-page { text-align: center; }
         .st-page h2 { font-size: calc(var(--q) * 26); font-weight: 900; color: #1e3a8a; line-height: 1.25; margin-bottom: calc(var(--q) * 14); }
         .st-page h2 .st-vi { font-size: inherit; font-weight: 900; line-height: inherit; }
@@ -1106,11 +1119,9 @@
         .st-btn.back { flex: 0 0 34%; }
         .st-btn:disabled { background: #cbd5e1; border-color: #cbd5e1; color: #475569; cursor: default; }
         .st-btn small { display: block; font-size: 13px; font-weight: 700; }
-        .st-foot.stack .st-in { flex-direction: column; }
         #study button:focus-visible, .st-text:focus { outline: 3px solid #93c5fd; outline-offset: 1px; }
         @media (orientation: landscape) and (max-height: 500px) {
             .st-in { max-width: 900px; }
-            .st-foot.stack .st-in { flex-direction: row; }
             .st-main .has-img { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; }
             .st-main .has-img .st-img { grid-row: 1 / 3; margin: 0; }
             .st-opts:not(.st-scale) { grid-template-columns: 1fr 1fr; }
@@ -1261,7 +1272,7 @@
                 <button class="speaker-btn" onclick="playWord()">🔊</button>
             </div>
             <div class="timer-row">
-                <div class="timer-badge" id="ui-timer" style="display: none;">⏳ 10s</div>
+                <div class="timer-badge" id="ui-timer" style="display: none;">⏳ 20s</div>
             </div>
             <img class="question-image" id="ui-question-image" alt="交通標誌">
             <div class="phonetic" id="ui-phonetic" style="display:none;"></div>
@@ -1271,9 +1282,9 @@
                 <div class="guide-en">Press Start, then tap the dice</div>
                 <div class="guide-vi" lang="vi">Nhấn Start, rồi chạm vào xúc xắc</div></div></div>
             <div class="guide-step"><div class="guide-icon">⏳</div><div>
-                <div class="guide-zh">10 秒內作答，答對就前進</div>
-                <div class="guide-en">Answer in 10 seconds. Get it right to move</div>
-                <div class="guide-vi" lang="vi">Trả lời trong 10 giây, đúng thì được tiến lên</div></div></div>
+                <div class="guide-zh">20 秒內作答，答對就前進</div>
+                <div class="guide-en">Answer in 20 seconds. Get it right to move</div>
+                <div class="guide-vi" lang="vi">Trả lời trong 20 giây, đúng thì được tiến lên</div></div></div>
             <div class="guide-step" id="guide-hint-step"><div class="guide-icon">📖</div><div>
                 <div class="guide-zh">看黃色提示，想一想為什麼</div>
                 <div class="guide-en">Read the yellow hint and think about why</div>
@@ -1735,11 +1746,11 @@
 	window.addEventListener('online', flushQueue);
 	document.addEventListener('visibilitychange', () => { if (!document.hidden) flushQueue(); });
 
-	// ===== 同意書、前測、後測、問卷 =====
-	// 流程：代碼、同意書、背景和前測、遊戲四關、後測、問卷、獎狀。兩組看到的測驗完全相同。
+	// ===== 前測、後測、問卷 =====
+	// 同意書用紙本，不在網頁裡。流程：代碼、背景和前測、遊戲四關、後測、問卷、獎狀。兩組看到的測驗完全相同。
 	// 前測整份存成一列（ImageName = PRE），後測和問卷整份存成一列（POST），SelectedAnswer 是 JSON。
 	// 後測做完還會先存一列 POST_PART，學生沒做完問卷時才用得到。正確答案不寫在這裡。
-	const STUDY_CONTENT = {"consent": {"text": {"vi": "Chúng tôi muốn tìm hiểu xem một trò chơi về an toàn giao thông có giúp sinh viên học luật giao thông Đài Loan hay không. Bạn sẽ làm một bài kiểm tra ngắn, chơi trò chơi, rồi làm bài kiểm tra thứ hai và một bảng câu hỏi, khoảng 15–20 phút. Trò chơi có hai phiên bản với màn hình hơi khác nhau, được phân ngẫu nhiên theo mã.\nChúng tôi thu thập câu trả lời, dữ liệu chơi, ý kiến bạn viết và vài thông tin cơ bản. Chúng tôi chỉ dùng mã, không thu thập họ tên, mã số sinh viên hay email. Kết quả được dùng cho nghiên cứu và bài báo, chỉ trình bày dữ liệu chung hoặc ý kiến không nhận ra được cá nhân. Dữ liệu được lưu 3 năm sau khi nghiên cứu kết thúc, sau đó sẽ bị xóa.\nViệc tham gia là tự nguyện. Không tham gia hoặc dừng giữa chừng không ảnh hưởng đến điểm số hay quyền lợi của bạn. Nếu muốn xóa dữ liệu, hãy báo mã của bạn cho người nghiên cứu trước khi bài báo được gửi đi.\nLiên hệ: giáo viên đã phát mã cho bạn.", "zh": "我們想了解一個交通安全遊戲能不能幫助學生學習台灣的交通規則。你會填一份前測、玩遊戲，再填一份後測和問卷，全程約 15–20 分鐘。遊戲有兩種畫面略有不同的版本，電腦會依代碼隨機分配。\n我們收集你的作答、遊戲紀錄、你寫的回饋和幾題背景資料，只用代碼，不收姓名、學號或 Email。結果會用在研究和論文，只呈現整體資料，或不含個人身分的意見。資料在研究結束後保留 3 年，之後刪除。\n參加是自願的，不參加或中途退出都不影響成績或任何權益。想刪除資料，請在論文投稿前把你的代碼告訴研究者。\n聯絡：發代碼給你的老師。"}, "agree": {"vi": "Tôi đã đủ 18 tuổi, đã đọc và đồng ý tham gia", "zh": "我已滿 18 歲，看過說明，自願參加"}, "decline": {"vi": "Tôi không tham gia", "zh": "我不參加"}}, "pre": {"title": {"vi": "Bài kiểm tra trước", "zh": "前測"}, "help": {"vi": "Hãy tự trả lời, không tra cứu. Nếu không biết, hãy chọn đáp án có khả năng đúng nhất.", "zh": "請自己作答，不查資料。不知道也請選一個最可能的答案。"}, "background": [{"id": "B1", "type": "choice", "q": {"vi": "Bạn đã sống ở Đài Loan bao lâu?", "zh": "你在台灣住多久？"}, "options": [{"value": 1, "vi": "Dưới 6 tháng", "zh": "未滿 6 個月"}, {"value": 2, "vi": "6 tháng đến 1 năm", "zh": "6 個月到 1 年"}, {"value": 3, "vi": "1–2 năm", "zh": "1–2 年"}, {"value": 4, "vi": "Trên 2 năm", "zh": "超過 2 年"}]}, {"id": "B2", "type": "choice", "q": {"vi": "Bạn có bằng lái xe máy không?", "zh": "你有機車駕照嗎？"}, "options": [{"value": 1, "vi": "Có, bằng Đài Loan", "zh": "有台灣駕照"}, {"value": 2, "vi": "Chỉ có bằng của nước khác", "zh": "只有其他國家的駕照"}, {"value": 3, "vi": "Không có", "zh": "沒有"}]}, {"id": "B3", "type": "choice", "q": {"vi": "Bạn có thường đi xe máy không?", "zh": "你多常騎機車？"}, "options": [{"value": 1, "vi": "Gần như mỗi ngày", "zh": "幾乎每天"}, {"value": 2, "vi": "Vài lần một tuần", "zh": "每週幾次"}, {"value": 3, "vi": "Hiếm khi", "zh": "很少"}, {"value": 4, "vi": "Không bao giờ", "zh": "從不"}]}, {"id": "B4", "type": "choice", "q": {"vi": "Bạn đã từng chơi trò chơi này chưa?", "zh": "你以前玩過這個遊戲嗎？"}, "options": [{"value": 1, "vi": "Rồi", "zh": "有"}, {"value": 2, "vi": "Chưa", "zh": "沒有"}]}], "items": [{"id": "Q1", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s15.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Cấm rẽ trái", "zh": "禁止左轉"}, {"value": "B", "vi": "Cấm quay đầu", "zh": "禁止迴轉"}, {"value": "C", "vi": "Cấm vượt", "zh": "禁止超車"}, {"value": "D", "vi": "Cấm vào", "zh": "禁止進入"}]}, {"id": "Q2", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s23.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Cấm người đi bộ", "zh": "禁止行人通行"}, {"value": "B", "vi": "Đường dành riêng cho người đi bộ", "zh": "行人專用道路"}, {"value": "C", "vi": "Phía trước có vạch qua đường, chú ý người đi bộ", "zh": "前方有行人穿越道，注意行人"}, {"value": "D", "vi": "Phía trước có trường học", "zh": "前方有學校"}]}, {"id": "Q3", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s29.png", "q": {"vi": "Đèn đỏ nhấp nháy. Bạn chạy xe đến giao lộ và không thấy xe nào. Bạn nên làm gì?", "zh": "路口是閃光紅燈。你騎車到路口，看起來沒有車。你應該？"}, "options": [{"value": "A", "vi": "Dừng hẳn, thấy an toàn rồi mới đi", "zh": "先完全停止，確認安全後再走"}, {"value": "B", "vi": "Giảm tốc, không có xe thì không cần dừng", "zh": "減速，沒有車就不用停"}, {"value": "C", "vi": "Cứ dừng cho đến khi đèn chuyển xanh", "zh": "一直停著，等燈變綠"}, {"value": "D", "vi": "Bấm còi rồi đi qua", "zh": "按喇叭後通過"}]}, {"id": "Q4", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s22.png", "q": {"vi": "Bạn đang ở đường nhỏ và thấy biển này. Có xe đang đến trên đường lớn. Bạn nên làm gì?", "zh": "你在小路上看到這個標誌，大路有車過來。你應該？"}, "options": [{"value": "A", "vi": "Tăng tốc để qua trước", "zh": "加速，先通過"}, {"value": "B", "vi": "Bấm còi để xe kia nhường bạn", "zh": "按喇叭，請對方讓你"}, {"value": "C", "vi": "Dừng giữa giao lộ để quan sát", "zh": "停在路口中間觀察"}, {"value": "D", "vi": "Giảm tốc, dừng nếu cần, nhường xe trên đường lớn đi trước", "zh": "減速，必要時停下，讓大路的車先走"}]}, {"id": "Q5", "type": "choice", "q": {"vi": "Đèn xanh. Bạn chạy xe máy rẽ phải và có người đi bộ đang qua vạch. Bạn nên làm gì?", "zh": "綠燈，你騎機車要右轉，行人正在走斑馬線。你應該？"}, "options": [{"value": "A", "vi": "Bấm còi để người đi bộ đi nhanh hơn", "zh": "按喇叭，請行人走快一點"}, {"value": "B", "vi": "Dừng lại, chờ người đi bộ qua", "zh": "停下來，等行人通過"}, {"value": "C", "vi": "Vòng qua phía sau người đi bộ", "zh": "從行人後面繞過去"}, {"value": "D", "vi": "Tôi có đèn xanh nên được rẽ trước", "zh": "我是綠燈，可以先轉"}]}, {"id": "Q6", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s17.png", "q": {"vi": "Bạn của bạn muốn lên xe ngay cạnh biển này, khoảng 1 phút. Có được dừng không?", "zh": "朋友要在這個標誌旁邊上車，大約 1 分鐘。可以停嗎？"}, "options": [{"value": "A", "vi": "Được, vì chưa đến 3 phút", "zh": "可以，不到 3 分鐘"}, {"value": "B", "vi": "Được, nếu không tắt máy", "zh": "可以，只要不熄火"}, {"value": "C", "vi": "Không, phải tìm chỗ hợp pháp", "zh": "不可以，要另找合法的地方"}, {"value": "D", "vi": "Được, nếu bật đèn cảnh báo", "zh": "可以，只要開警示燈"}]}, {"id": "Q7", "type": "choice", "q": {"vi": "Bạn chở một người bạn bằng xe máy. Bạn đội mũ bảo hiểm nhưng người bạn không đội. Ai bị phạt?", "zh": "你騎機車載朋友。你有戴安全帽，朋友沒戴。罰誰？"}, "options": [{"value": "A", "vi": "Người lái, 500 Đài tệ", "zh": "罰騎士 500 元"}, {"value": "B", "vi": "Người ngồi sau, 500 Đài tệ", "zh": "罰乘客 500 元"}, {"value": "C", "vi": "Không ai bị phạt", "zh": "都不罰"}, {"value": "D", "vi": "Cả hai, mỗi người 500 Đài tệ", "zh": "兩人各罰 500 元"}]}, {"id": "Q8", "type": "choice", "q": {"vi": "Đường bị kẹt xe, bạn chạy xe máy lên vỉa hè một đoạn ngắn. Bạn bị phạt bao nhiêu?", "zh": "路上塞車，你把機車騎上人行道，只騎一小段。罰款多少？"}, "options": [{"value": "A", "vi": "Không bị phạt", "zh": "不罰款"}, {"value": "B", "vi": "100 Đài tệ", "zh": "100 元"}, {"value": "C", "vi": "Từ 3.000 Đài tệ trở lên", "zh": "3,000 元以上"}, {"value": "D", "vi": "600–1.800 Đài tệ", "zh": "600–1,800 元"}]}, {"id": "J1", "type": "scale", "min": 0, "max": 8, "q": {"vi": "Bạn nghĩ mình trả lời đúng bao nhiêu trong 8 câu vừa rồi?", "zh": "你覺得剛才 8 題，你答對幾題？"}}]}, "post": {"title": {"vi": "Bài kiểm tra sau", "zh": "後測"}, "help": {"vi": "Hãy tự trả lời, không tra cứu. Nếu không biết, hãy chọn đáp án có khả năng đúng nhất.", "zh": "請自己作答，不查資料。不知道也請選一個最可能的答案。"}, "items": [{"id": "Q1", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s26.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Cấm hai xe đi ngược chiều tránh nhau", "zh": "禁止會車"}, {"value": "B", "vi": "Cấm đỗ xe", "zh": "禁止停車"}, {"value": "C", "vi": "Đường hai chiều", "zh": "雙向道"}, {"value": "D", "vi": "Cấm vượt", "zh": "禁止超車"}]}, {"id": "Q2", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s16.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Đường dành riêng cho gia đình", "zh": "親子專用道路"}, {"value": "B", "vi": "Chú ý trẻ em, phía trước có thể có trẻ em", "zh": "當心兒童，前方可能有兒童"}, {"value": "C", "vi": "Cấm người đi bộ", "zh": "禁止行人通行"}, {"value": "D", "vi": "Phía trước có bệnh viện", "zh": "前方有醫院"}]}, {"id": "Q3", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/2/piece_7.png", "q": {"vi": "Bạn chạy xe đến giao lộ có biển này và không thấy xe nào. Bạn nên làm gì?", "zh": "你騎車到路口，看到這個標誌，看起來沒有車。你應該？"}, "options": [{"value": "A", "vi": "Giảm tốc rồi đi chậm qua", "zh": "減速，慢慢通過"}, {"value": "B", "vi": "Đi theo xe phía trước", "zh": "跟著前車走"}, {"value": "C", "vi": "Dừng hẳn, thấy an toàn rồi mới đi", "zh": "先完全停止，確認安全後再走"}, {"value": "D", "vi": "Chỉ dừng khi có xe đến", "zh": "有來車時才需要停"}]}, {"id": "Q4", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/3/piece_4.png", "q": {"vi": "Bạn sắp vào vòng xuyến và bên trong đã có xe. Bạn nên làm gì?", "zh": "你要進入圓環，裡面已經有車。你應該？"}, "options": [{"value": "A", "vi": "Giảm tốc, nhường xe trong vòng xuyến đi trước", "zh": "減速，讓圓環內的車先走"}, {"value": "B", "vi": "Tăng tốc để vào trước", "zh": "加速，先進去"}, {"value": "C", "vi": "Cứ vào, xe bên trong phải nhường bạn", "zh": "直接進去，圓環內的車要讓你"}, {"value": "D", "vi": "Vào rồi dừng lại để xem đường", "zh": "進去後停下來看路"}]}, {"id": "Q5", "type": "choice", "q": {"vi": "Giao lộ không có đèn, một người đi bộ vừa bước lên vạch qua đường. Bạn đang chạy xe đến gần. Bạn nên làm gì?", "zh": "路口沒有紅綠燈，行人剛走上斑馬線。你騎車接近，應該？"}, "options": [{"value": "A", "vi": "Chạy chậm qua phía trước người đi bộ", "zh": "慢慢從行人前面騎過去"}, {"value": "B", "vi": "Nháy đèn pha để nhắc người đi bộ", "zh": "閃大燈提醒行人"}, {"value": "C", "vi": "Chỉ dừng khi xe khác dừng", "zh": "別的車停了我才停"}, {"value": "D", "vi": "Dừng lại, nhường người đi bộ qua trước", "zh": "停下來，讓行人先過"}]}, {"id": "Q6", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s17.png", "q": {"vi": "Bạn muốn đi mua nước, người bạn ngồi chờ trên xe máy. Có được dừng cạnh biển này không?", "zh": "你想去買飲料，朋友留在機車上等。可以停在這個標誌旁邊嗎？"}, "options": [{"value": "A", "vi": "Được, vì có người ở lại trên xe", "zh": "可以，有人留在車上"}, {"value": "B", "vi": "Không, phải tìm chỗ hợp pháp", "zh": "不可以，要另找合法的地方"}, {"value": "C", "vi": "Được, nếu là buổi tối", "zh": "可以，只要是晚上"}, {"value": "D", "vi": "Được, nếu chỉ dừng 1 phút", "zh": "可以，只停 1 分鐘"}]}, {"id": "Q7", "type": "choice", "q": {"vi": "Bạn đội mũ bảo hiểm khi đi xe máy nhưng không cài quai. Điều gì sẽ xảy ra?", "zh": "你騎機車有戴安全帽，但沒有扣好扣環。會怎樣？"}, "options": [{"value": "A", "vi": "Không bị phạt, đội là được", "zh": "不罰，有戴就好"}, {"value": "B", "vi": "Chỉ bị nhắc nhở", "zh": "只有口頭勸導"}, {"value": "C", "vi": "Phạt 500 Đài tệ", "zh": "罰 500 元"}, {"value": "D", "vi": "Phạt 3.000 Đài tệ", "zh": "罰 3,000 元"}]}, {"id": "Q8", "type": "choice", "q": {"vi": "Chạy xe máy trên vỉa hè bị phạt bao nhiêu?", "zh": "騎機車在人行道上行駛，罰款多少？"}, "options": [{"value": "A", "vi": "600–1.800 Đài tệ", "zh": "600–1,800 元"}, {"value": "B", "vi": "Không bị phạt", "zh": "不罰款"}, {"value": "C", "vi": "3.000–6.000 Đài tệ", "zh": "3,000–6,000 元"}, {"value": "D", "vi": "Từ 10.000 Đài tệ trở lên", "zh": "10,000 元以上"}]}, {"id": "J1", "type": "scale", "min": 0, "max": 8, "q": {"vi": "Bạn nghĩ mình trả lời đúng bao nhiêu trong 8 câu vừa rồi?", "zh": "你覺得剛才 8 題，你答對幾題？"}}], "questionnaire": {"title": {"vi": "Bảng câu hỏi", "zh": "問卷"}, "help": {"vi": "Không có đúng sai. Hãy trả lời theo trải nghiệm khi chơi.", "zh": "沒有對錯，請照你玩遊戲時的真實情況回答。"}, "items": [{"id": "M1", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Trước khi trả lời, tôi nghĩ xem câu hỏi kiểm tra quy tắc nào.", "zh": "作答前，我會先想這題在考哪一條規則。"}}, {"id": "M2", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Khi trả lời, tôi để ý xem mình thật sự hiểu hay chỉ đoán.", "zh": "作答時，我會注意自己是真的懂，還是在猜。"}}, {"id": "M3", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Khi trả lời sai, tôi nghĩ xem vì sao mình sai.", "zh": "答錯時，我會想自己為什麼錯。"}}, {"id": "U1", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Trò chơi dễ sử dụng.", "zh": "這個遊戲很容易操作。"}}, {"id": "U2", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Trò chơi thú vị.", "zh": "這個遊戲很有趣。"}}, {"id": "U3", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Nội dung hiện trên màn hình sau khi trả lời giúp tôi học.", "zh": "答題後畫面上的內容幫助我學習。"}}, {"id": "C1", "type": "choice", "q": {"vi": "Sau khi trả lời, bạn có thấy một câu gợi ý giải thích quy tắc không?", "zh": "答題後，你有看到一句說明規則的提示嗎？"}, "options": [{"value": 1, "vi": "Có", "zh": "有"}, {"value": 2, "vi": "Không", "zh": "沒有"}, {"value": 3, "vi": "Không chắc", "zh": "不確定"}]}, {"id": "O1", "type": "text", "optional": true, "q": {"vi": "Quy tắc hữu ích nhất bạn học được là gì? (không bắt buộc)", "zh": "你學到最有用的一條規則是什麼？（可不填）"}}]}}};
+	const STUDY_CONTENT = {"pre": {"title": {"vi": "Bài kiểm tra trước", "zh": "前測"}, "help": {"vi": "Hãy tự trả lời, không tra cứu. Nếu không biết, hãy chọn đáp án có khả năng đúng nhất.", "zh": "請自己作答，不查資料。不知道也請選一個最可能的答案。"}, "background": [{"id": "B1", "type": "choice", "q": {"vi": "Bạn đã sống ở Đài Loan bao lâu?", "zh": "你在台灣住多久？"}, "options": [{"value": 1, "vi": "Dưới 6 tháng", "zh": "未滿 6 個月"}, {"value": 2, "vi": "6 tháng đến 1 năm", "zh": "6 個月到 1 年"}, {"value": 3, "vi": "1–2 năm", "zh": "1–2 年"}, {"value": 4, "vi": "Trên 2 năm", "zh": "超過 2 年"}]}, {"id": "B2", "type": "choice", "q": {"vi": "Bạn có bằng lái xe máy không?", "zh": "你有機車駕照嗎？"}, "options": [{"value": 1, "vi": "Có, bằng Đài Loan", "zh": "有台灣駕照"}, {"value": 2, "vi": "Chỉ có bằng của nước khác", "zh": "只有其他國家的駕照"}, {"value": 3, "vi": "Không có", "zh": "沒有"}]}, {"id": "B3", "type": "choice", "q": {"vi": "Bạn có thường đi xe máy không?", "zh": "你多常騎機車？"}, "options": [{"value": 1, "vi": "Gần như mỗi ngày", "zh": "幾乎每天"}, {"value": 2, "vi": "Vài lần một tuần", "zh": "每週幾次"}, {"value": 3, "vi": "Hiếm khi", "zh": "很少"}, {"value": 4, "vi": "Không bao giờ", "zh": "從不"}]}, {"id": "B4", "type": "choice", "q": {"vi": "Bạn đã từng chơi trò chơi này chưa?", "zh": "你以前玩過這個遊戲嗎？"}, "options": [{"value": 1, "vi": "Rồi", "zh": "有"}, {"value": 2, "vi": "Chưa", "zh": "沒有"}]}], "items": [{"id": "Q1", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s15.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Cấm rẽ trái", "zh": "禁止左轉"}, {"value": "B", "vi": "Cấm quay đầu", "zh": "禁止迴轉"}, {"value": "C", "vi": "Cấm vượt", "zh": "禁止超車"}, {"value": "D", "vi": "Cấm vào", "zh": "禁止進入"}]}, {"id": "Q2", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s23.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Cấm người đi bộ", "zh": "禁止行人通行"}, {"value": "B", "vi": "Đường dành riêng cho người đi bộ", "zh": "行人專用道路"}, {"value": "C", "vi": "Phía trước có vạch qua đường, chú ý người đi bộ", "zh": "前方有行人穿越道，注意行人"}, {"value": "D", "vi": "Phía trước có trường học", "zh": "前方有學校"}]}, {"id": "Q3", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s29.png", "q": {"vi": "Đèn đỏ nhấp nháy. Bạn chạy xe đến giao lộ và không thấy xe nào. Bạn nên làm gì?", "zh": "路口是閃光紅燈。你騎車到路口，看起來沒有車。你應該？"}, "options": [{"value": "A", "vi": "Dừng hẳn, thấy an toàn rồi mới đi", "zh": "先完全停止，確認安全後再走"}, {"value": "B", "vi": "Giảm tốc, không có xe thì không cần dừng", "zh": "減速，沒有車就不用停"}, {"value": "C", "vi": "Cứ dừng cho đến khi đèn chuyển xanh", "zh": "一直停著，等燈變綠"}, {"value": "D", "vi": "Bấm còi rồi đi qua", "zh": "按喇叭後通過"}]}, {"id": "Q4", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s22.png", "q": {"vi": "Bạn đang ở đường nhỏ và thấy biển này. Có xe đang đến trên đường lớn. Bạn nên làm gì?", "zh": "你在小路上看到這個標誌，大路有車過來。你應該？"}, "options": [{"value": "A", "vi": "Tăng tốc để qua trước", "zh": "加速，先通過"}, {"value": "B", "vi": "Bấm còi để xe kia nhường bạn", "zh": "按喇叭，請對方讓你"}, {"value": "C", "vi": "Dừng giữa giao lộ để quan sát", "zh": "停在路口中間觀察"}, {"value": "D", "vi": "Giảm tốc, dừng nếu cần, nhường xe trên đường lớn đi trước", "zh": "減速，必要時停下，讓大路的車先走"}]}, {"id": "Q5", "type": "choice", "q": {"vi": "Đèn xanh. Bạn chạy xe máy rẽ phải và có người đi bộ đang qua vạch. Bạn nên làm gì?", "zh": "綠燈，你騎機車要右轉，行人正在走斑馬線。你應該？"}, "options": [{"value": "A", "vi": "Bấm còi để người đi bộ đi nhanh hơn", "zh": "按喇叭，請行人走快一點"}, {"value": "B", "vi": "Dừng lại, chờ người đi bộ qua", "zh": "停下來，等行人通過"}, {"value": "C", "vi": "Vòng qua phía sau người đi bộ", "zh": "從行人後面繞過去"}, {"value": "D", "vi": "Tôi có đèn xanh nên được rẽ trước", "zh": "我是綠燈，可以先轉"}]}, {"id": "Q6", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s17.png", "q": {"vi": "Bạn của bạn muốn lên xe ngay cạnh biển này, khoảng 1 phút. Có được dừng không?", "zh": "朋友要在這個標誌旁邊上車，大約 1 分鐘。可以停嗎？"}, "options": [{"value": "A", "vi": "Được, vì chưa đến 3 phút", "zh": "可以，不到 3 分鐘"}, {"value": "B", "vi": "Được, nếu không tắt máy", "zh": "可以，只要不熄火"}, {"value": "C", "vi": "Không, phải tìm chỗ hợp pháp", "zh": "不可以，要另找合法的地方"}, {"value": "D", "vi": "Được, nếu bật đèn cảnh báo", "zh": "可以，只要開警示燈"}]}, {"id": "Q7", "type": "choice", "q": {"vi": "Bạn chở một người bạn bằng xe máy. Bạn đội mũ bảo hiểm nhưng người bạn không đội. Ai bị phạt?", "zh": "你騎機車載朋友。你有戴安全帽，朋友沒戴。罰誰？"}, "options": [{"value": "A", "vi": "Người lái, 500 Đài tệ", "zh": "罰騎士 500 元"}, {"value": "B", "vi": "Người ngồi sau, 500 Đài tệ", "zh": "罰乘客 500 元"}, {"value": "C", "vi": "Không ai bị phạt", "zh": "都不罰"}, {"value": "D", "vi": "Cả hai, mỗi người 500 Đài tệ", "zh": "兩人各罰 500 元"}]}, {"id": "Q8", "type": "choice", "q": {"vi": "Đường bị kẹt xe, bạn chạy xe máy lên vỉa hè một đoạn ngắn. Bạn bị phạt bao nhiêu?", "zh": "路上塞車，你把機車騎上人行道，只騎一小段。罰款多少？"}, "options": [{"value": "A", "vi": "Không bị phạt", "zh": "不罰款"}, {"value": "B", "vi": "100 Đài tệ", "zh": "100 元"}, {"value": "C", "vi": "Từ 3.000 Đài tệ trở lên", "zh": "3,000 元以上"}, {"value": "D", "vi": "600–1.800 Đài tệ", "zh": "600–1,800 元"}]}, {"id": "J1", "type": "scale", "min": 0, "max": 8, "q": {"vi": "Bạn nghĩ mình trả lời đúng bao nhiêu trong 8 câu vừa rồi?", "zh": "你覺得剛才 8 題，你答對幾題？"}}]}, "post": {"title": {"vi": "Bài kiểm tra sau", "zh": "後測"}, "help": {"vi": "Hãy tự trả lời, không tra cứu. Nếu không biết, hãy chọn đáp án có khả năng đúng nhất.", "zh": "請自己作答，不查資料。不知道也請選一個最可能的答案。"}, "items": [{"id": "Q1", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s26.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Cấm hai xe đi ngược chiều tránh nhau", "zh": "禁止會車"}, {"value": "B", "vi": "Cấm đỗ xe", "zh": "禁止停車"}, {"value": "C", "vi": "Đường hai chiều", "zh": "雙向道"}, {"value": "D", "vi": "Cấm vượt", "zh": "禁止超車"}]}, {"id": "Q2", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s16.png", "q": {"vi": "Biển báo này có nghĩa là gì?", "zh": "這個標誌是什麼意思？"}, "options": [{"value": "A", "vi": "Đường dành riêng cho gia đình", "zh": "親子專用道路"}, {"value": "B", "vi": "Chú ý trẻ em, phía trước có thể có trẻ em", "zh": "當心兒童，前方可能有兒童"}, {"value": "C", "vi": "Cấm người đi bộ", "zh": "禁止行人通行"}, {"value": "D", "vi": "Phía trước có bệnh viện", "zh": "前方有醫院"}]}, {"id": "Q3", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/2/piece_7.png", "q": {"vi": "Bạn chạy xe đến giao lộ có biển này và không thấy xe nào. Bạn nên làm gì?", "zh": "你騎車到路口，看到這個標誌，看起來沒有車。你應該？"}, "options": [{"value": "A", "vi": "Giảm tốc rồi đi chậm qua", "zh": "減速，慢慢通過"}, {"value": "B", "vi": "Đi theo xe phía trước", "zh": "跟著前車走"}, {"value": "C", "vi": "Dừng hẳn, thấy an toàn rồi mới đi", "zh": "先完全停止，確認安全後再走"}, {"value": "D", "vi": "Chỉ dừng khi có xe đến", "zh": "有來車時才需要停"}]}, {"id": "Q4", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/3/piece_4.png", "q": {"vi": "Bạn sắp vào vòng xuyến và bên trong đã có xe. Bạn nên làm gì?", "zh": "你要進入圓環，裡面已經有車。你應該？"}, "options": [{"value": "A", "vi": "Giảm tốc, nhường xe trong vòng xuyến đi trước", "zh": "減速，讓圓環內的車先走"}, {"value": "B", "vi": "Tăng tốc để vào trước", "zh": "加速，先進去"}, {"value": "C", "vi": "Cứ vào, xe bên trong phải nhường bạn", "zh": "直接進去，圓環內的車要讓你"}, {"value": "D", "vi": "Vào rồi dừng lại để xem đường", "zh": "進去後停下來看路"}]}, {"id": "Q5", "type": "choice", "q": {"vi": "Giao lộ không có đèn, một người đi bộ vừa bước lên vạch qua đường. Bạn đang chạy xe đến gần. Bạn nên làm gì?", "zh": "路口沒有紅綠燈，行人剛走上斑馬線。你騎車接近，應該？"}, "options": [{"value": "A", "vi": "Chạy chậm qua phía trước người đi bộ", "zh": "慢慢從行人前面騎過去"}, {"value": "B", "vi": "Nháy đèn pha để nhắc người đi bộ", "zh": "閃大燈提醒行人"}, {"value": "C", "vi": "Chỉ dừng khi xe khác dừng", "zh": "別的車停了我才停"}, {"value": "D", "vi": "Dừng lại, nhường người đi bộ qua trước", "zh": "停下來，讓行人先過"}]}, {"id": "Q6", "type": "choice", "image": "https://yvonnetwtw.github.io/traffic2/images/5/s17.png", "q": {"vi": "Bạn muốn đi mua nước, người bạn ngồi chờ trên xe máy. Có được dừng cạnh biển này không?", "zh": "你想去買飲料，朋友留在機車上等。可以停在這個標誌旁邊嗎？"}, "options": [{"value": "A", "vi": "Được, vì có người ở lại trên xe", "zh": "可以，有人留在車上"}, {"value": "B", "vi": "Không, phải tìm chỗ hợp pháp", "zh": "不可以，要另找合法的地方"}, {"value": "C", "vi": "Được, nếu là buổi tối", "zh": "可以，只要是晚上"}, {"value": "D", "vi": "Được, nếu chỉ dừng 1 phút", "zh": "可以，只停 1 分鐘"}]}, {"id": "Q7", "type": "choice", "q": {"vi": "Bạn đội mũ bảo hiểm khi đi xe máy nhưng không cài quai. Điều gì sẽ xảy ra?", "zh": "你騎機車有戴安全帽，但沒有扣好扣環。會怎樣？"}, "options": [{"value": "A", "vi": "Không bị phạt, đội là được", "zh": "不罰，有戴就好"}, {"value": "B", "vi": "Chỉ bị nhắc nhở", "zh": "只有口頭勸導"}, {"value": "C", "vi": "Phạt 500 Đài tệ", "zh": "罰 500 元"}, {"value": "D", "vi": "Phạt 3.000 Đài tệ", "zh": "罰 3,000 元"}]}, {"id": "Q8", "type": "choice", "q": {"vi": "Chạy xe máy trên vỉa hè bị phạt bao nhiêu?", "zh": "騎機車在人行道上行駛，罰款多少？"}, "options": [{"value": "A", "vi": "600–1.800 Đài tệ", "zh": "600–1,800 元"}, {"value": "B", "vi": "Không bị phạt", "zh": "不罰款"}, {"value": "C", "vi": "3.000–6.000 Đài tệ", "zh": "3,000–6,000 元"}, {"value": "D", "vi": "Từ 10.000 Đài tệ trở lên", "zh": "10,000 元以上"}]}, {"id": "J1", "type": "scale", "min": 0, "max": 8, "q": {"vi": "Bạn nghĩ mình trả lời đúng bao nhiêu trong 8 câu vừa rồi?", "zh": "你覺得剛才 8 題，你答對幾題？"}}], "questionnaire": {"title": {"vi": "Bảng câu hỏi", "zh": "問卷"}, "help": {"vi": "Không có đúng sai. Hãy trả lời theo trải nghiệm khi chơi.", "zh": "沒有對錯，請照你玩遊戲時的真實情況回答。"}, "items": [{"id": "M1", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Trước khi trả lời, tôi nghĩ xem câu hỏi kiểm tra quy tắc nào.", "zh": "作答前，我會先想這題在考哪一條規則。"}}, {"id": "M2", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Khi trả lời, tôi để ý xem mình thật sự hiểu hay chỉ đoán.", "zh": "作答時，我會注意自己是真的懂，還是在猜。"}}, {"id": "M3", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Khi trả lời sai, tôi nghĩ xem vì sao mình sai.", "zh": "答錯時，我會想自己為什麼錯。"}}, {"id": "U1", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Trò chơi dễ sử dụng.", "zh": "這個遊戲很容易操作。"}}, {"id": "U2", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Trò chơi thú vị.", "zh": "這個遊戲很有趣。"}}, {"id": "U3", "type": "scale", "min": 1, "max": 5, "minLabel": {"vi": "Rất không đồng ý", "zh": "非常不同意"}, "maxLabel": {"vi": "Rất đồng ý", "zh": "非常同意"}, "q": {"vi": "Nội dung hiện trên màn hình sau khi trả lời giúp tôi học.", "zh": "答題後畫面上的內容幫助我學習。"}}, {"id": "C1", "type": "choice", "q": {"vi": "Sau khi trả lời, bạn có thấy một câu gợi ý giải thích quy tắc không?", "zh": "答題後，你有看到一句說明規則的提示嗎？"}, "options": [{"value": 1, "vi": "Có", "zh": "有"}, {"value": 2, "vi": "Không", "zh": "沒有"}, {"value": 3, "vi": "Không chắc", "zh": "不確定"}]}, {"id": "O1", "type": "text", "optional": true, "q": {"vi": "Quy tắc hữu ích nhất bạn học được là gì? (không bắt buộc)", "zh": "你學到最有用的一條規則是什麼？（可不填）"}}]}}};
 	const BACKGROUND_TITLE = { vi: 'Thông tin cơ bản', zh: '背景' };
 	const STUDY_STEPS = {
 	    pre: [...STUDY_CONTENT.pre.background, { type: 'intro', part: STUDY_CONTENT.pre }, ...STUDY_CONTENT.pre.items],
@@ -1756,7 +1767,7 @@
 
 	function studyKey() { return `trafficFull:${studentProfile.name}`; }
 	function newStudy() {
-	    return { stage: 'consent', step: 0, sid: createSessionId(), answers: { pre: {}, post: {} }, sec: { pre: {}, post: {} }, start: {}, mascot: '' };
+	    return { stage: 'pre', step: 0, sid: createSessionId(), answers: { pre: {}, post: {} }, sec: { pre: {}, post: {} }, start: {}, mascot: '' };
 	}
 	function saveStudy() {
 	    try { localStorage.setItem(studyKey(), JSON.stringify(study)); }
@@ -1778,14 +1789,15 @@
 	    }
 	    study = study || newStudy();
 	    [...STUDY_CONTENT.pre.items, ...STUDY_CONTENT.post.items].forEach(item => { if (item.image) new Image().src = item.image; });
+	    saveStudy();
+	    try { localStorage.setItem(LAST_CODE_KEY, studentProfile.code); } catch (error) { /* 沒有儲存空間 */ }
 	    document.activeElement?.blur();
 	    openStage();
 	}
 
 	function openStage() {
 	    if (study.stage === 'game' && LEVEL_NUMBERS.every(n => getProgress()[n])) startPostTest();
-	    if (study.stage === 'consent') showConsent();
-	    else if (study.stage === 'pre' || study.stage === 'post') showStep();
+	    if (study.stage === 'pre' || study.stage === 'post') showStep();
 	    else if (study.stage === 'game') continueToMascot();
 	    else showFinalAward();
 	}
@@ -1819,14 +1831,13 @@
 	    btn.onclick = onClick;
 	    return btn;
 	}
-	function renderStudy(title, counter, ratio, body, buttons, stacked = false) {
+	function renderStudy(title, counter, ratio, body, buttons) {
 	    const bar = element('div', 'st-bar', element('i', ''));
 	    bar.firstChild.style.width = `${Math.round(ratio * 100)}%`;
 	    studyHead.replaceChildren(element('div', 'st-in',
 	        element('div', 'st-title', element('span', '', title), element('span', '', `${counter ? `${counter} · ` : ''}${studentProfile.code}`)), bar));
 	    body.classList.add('st-in');
 	    studyMain.replaceChildren(body);
-	    studyFoot.classList.toggle('stack', stacked);
 	    studyFoot.replaceChildren(element('div', 'st-in', ...buttons));
 	    studyEl.classList.add('open');
 	    document.getElementById('login-overlay').style.display = 'none';
@@ -1838,38 +1849,11 @@
 	    if (!studyEl.classList.contains('open')) return;
 	    for (let size = window.innerWidth >= 700 && window.innerHeight >= 700 ? 1.25 : 1; ; size -= 0.03) {
 	        studyEl.style.setProperty('--q', `${size.toFixed(2)}px`);
-	        if (size <= 0.8 || studyMain.querySelector('.st-doc') || studyMain.scrollHeight <= studyMain.clientHeight) return;
+	        if (size <= 0.8 || studyMain.scrollHeight <= studyMain.clientHeight) return;
 	    }
 	}
 	window.addEventListener('resize', fitStudy);
 	document.fonts?.ready.then(fitStudy);
-
-	function showConsent() {
-	    const { text, agree, decline } = STUDY_CONTENT.consent;
-	    const paragraphs = lang => text[lang].split('\n').map(line => {
-	        const p = element('p', '', line);
-	        p.lang = lang === 'zh' ? 'zh-Hant' : 'vi';
-	        return p;
-	    });
-	    renderStudy('Phiếu đồng ý · 同意書', '', 0, element('div', 'st-doc', ...paragraphs('vi'), element('hr'), ...paragraphs('zh')), [
-	        footButton(agree.vi, agree.zh, () => {
-	            study.stage = 'pre';
-	            study.step = 0;
-	            study.consentAt = new Date().toISOString();
-	            saveStudy();
-	            try { localStorage.setItem(LAST_CODE_KEY, studentProfile.code); } catch (error) { /* 沒有儲存空間 */ }
-	            showStep();
-	        }),
-	        footButton(decline.vi, decline.zh, showDeclined, 'alt')
-	    ], true);
-	}
-	// 不參加：不送出、也不儲存任何資料
-	function showDeclined() {
-	    renderStudy('Phiếu đồng ý · 同意書', '', 0, element('div', 'st-page', ...bilingual({
-	        vi: 'Cảm ơn bạn. Chúng tôi không lưu dữ liệu nào của bạn. Bạn có thể đóng trang này.',
-	        zh: '謝謝你。我們沒有留下你的任何資料，可以關閉這個頁面了。'
-	    })), [footButton('Quay lại', '返回', showConsent, 'alt')]);
-	}
 
 	function showStep() {
 	    const steps = STUDY_STEPS[study.stage];
@@ -1994,7 +1978,6 @@
 	function sendSection(imageName, stage) {
 	    const answers = { ...study.answers[stage] };
 	    if (answers.O1 !== undefined) answers.O1 = answers.O1.trim().replace(/\s+/g, ' ');
-	    if (stage === 'pre') answers.consentAt = study.consentAt;
 	    const sec = study.sec[stage];
 	    sendToGas({
 	        action: 'logAnswer',
@@ -2186,7 +2169,8 @@ async function fetchQuestions() {
 
    
     let timerInterval = null;
-    let timeLeft = 10;
+    const ANSWER_SECONDS = 20; // 要讀中文和越南文，所以給 20 秒，兩組相同
+    let timeLeft = ANSWER_SECONDS;
     const middleEl = document.querySelector('.middle-area');
     const boardEl = document.getElementById('board');
     const wordEl = document.getElementById('ui-word');
@@ -2271,7 +2255,7 @@ async function fetchQuestions() {
         phoneticEl.style.display = 'none';
         phoneticEl.classList.remove('sign-name');
 
-        wordEl.innerText = q.questionText || q.word || '';
+        setGameText(wordEl, q.questionText || q.word || '');
 
         if (currentLevel <= 3) {
             const safeUrl = getSafeImageUrl(q.imageUrl);
@@ -2425,7 +2409,13 @@ showReadyScreen();
     // 題目區自動縮放：先把「作答後才出現」的標誌名稱與提示一起算進去，
     // 找出放得下的最大比例，這樣作答前後字的大小不會跳動。
     const headerEl = document.querySelector('.word-header');
-    const FIT_MAX = 1, FIT_MIN = 0.5;
+    const FIT_MIN = 0.5;
+    // 小手機的基本字較小，有空間時最多放大到和一般手機一樣
+    function fitMax() {
+        const portrait = window.innerHeight >= window.innerWidth;
+        const unit = Math.min(window.innerWidth / (portrait ? 375 : 760), window.innerHeight / (portrait ? 760 : 370));
+        return Math.max(1, Math.min(1.25, 1 / unit));
+    }
     let fitObserver = null;
 
     function fitQuestionPanel() {
@@ -2445,8 +2435,9 @@ showReadyScreen();
             middleEl.classList.remove('measuring');
             return ok;
         };
-        if (!fits(FIT_MAX)) {
-            let lo = FIT_MIN, hi = FIT_MAX;
+        const max = fitMax();
+        if (!fits(max)) {
+            let lo = FIT_MIN, hi = max;
             for (let i = 0; i < 7; i++) {
                 const mid = (lo + hi) / 2;
                 if (fits(mid)) lo = mid; else hi = mid;
@@ -2558,7 +2549,7 @@ function loadQuestion() {
 
     const classes = ['opt-a', 'opt-b', 'opt-c', 'opt-d'];
     optionBtns.forEach((btn, idx) => {
-        btn.querySelector('.opt-text').innerText = q.options[idx] || "";
+        setGameText(btn.querySelector('.opt-text'), q.options[idx] || "");
         btn.classList.remove('correct', 'wrong');
         btn.classList.add('option-btn', classes[idx], 'active');
     });
@@ -2787,7 +2778,7 @@ function loadQuestion() {
     startTimer();
 }
     function startTimer() {
-        timeLeft = 10;
+        timeLeft = ANSWER_SECONDS;
         state.questionStartTime = Date.now();
         timerEl.style.display = 'block'; timerEl.innerText = `⏳ ${timeLeft}s`;
         clearInterval(timerInterval);
@@ -2804,7 +2795,7 @@ function handleTimeOut() {
 
     const q = vocabularyList[state.currentWordIndex];
 	revealAnswerDetails(q);
-	recordAnswer(null, false, 10);
+	recordAnswer(null, false, ANSWER_SECONDS);
 	
     optionBtns.forEach(btn => btn.classList.remove('active'));
     optionBtns[q.answer].classList.add('correct');
@@ -2826,7 +2817,7 @@ function handleTimeOut() {
 	revealAnswerDetails(q);
 		
     const isCorrect = (selectedIndex === q.answer);
-    const durationSeconds = Math.max(0, Math.min(10, Math.round((Date.now() - state.questionStartTime) / 1000)));
+    const durationSeconds = Math.max(0, Math.min(ANSWER_SECONDS, Math.round((Date.now() - state.questionStartTime) / 1000)));
     recordAnswer(selectedIndex, isCorrect, durationSeconds);
     optionBtns.forEach(btn => btn.classList.remove('active'));
 
@@ -2853,6 +2844,13 @@ function handleTimeOut() {
 
     laterInRound(simulateNPCTurn, FEEDBACK_MS);
 }
+
+    // 遊戲題目和選項的越南語，兩組都看得到；紀錄仍寫中文
+    const GAME_VI = {"這個標誌是什麼？": "Biển báo này là gì?", "停車場": "Bãi đỗ xe", "禁止進入": "Cấm vào", "慢行": "Đi chậm", "圓環": "Vòng xuyến", "讓路": "Nhường đường", "減速": "Giảm tốc", "停車再開": "Dừng lại rồi mới đi", "直行": "Đi thẳng", "禁止通行": "Cấm đi qua", "速限": "Giới hạn tốc độ", "注意危險": "Chú ý nguy hiểm", "禁止停車": "Cấm đỗ xe", "禁止超車": "Cấm vượt", "禁止會車": "Cấm hai xe đi ngược chiều tránh nhau", "汽車專用": "Chỉ dành cho ô tô", "汽車專行": "Chỉ dành cho ô tô", "行人專行": "Chỉ dành cho người đi bộ", "腳踏車及機車專行": "Chỉ dành cho xe đạp và xe máy", "公車專行": "Chỉ dành cho xe buýt", "禁止左轉": "Cấm rẽ trái", "禁止右轉": "Cấm rẽ phải", "禁止迴轉": "Cấm quay đầu", "當心行人": "Chú ý người đi bộ", "行人專用": "Chỉ dành cho người đi bộ", "當心兒童": "Chú ý trẻ em", "禁止行人": "Cấm người đi bộ", "最高時速限制5公里": "Tốc độ tối đa 5 km/h", "最低速限5公里": "Tốc độ tối thiểu 5 km/h", "車輛高度限制5公尺": "Chiều cao xe tối đa 5 mét", "車輛總重限制5公噸": "Tổng trọng lượng xe tối đa 5 tấn", "看到這個標誌，你會？": "Thấy biển hoặc đèn này, bạn sẽ làm gì?", "減速並注意行人": "Giảm tốc và chú ý người đi bộ", "加速通過": "Tăng tốc đi qua", "按喇叭不停": "Bấm còi, không dừng", "停在斑馬線上": "Dừng trên vạch qua đường", "直接駛入圓環": "Chạy thẳng vào vòng xuyến", "逆向行駛": "Đi ngược chiều", "減速並禮讓環內車輛": "Giảm tốc và nhường xe trong vòng xuyến", "停在圓環中": "Dừng trong vòng xuyến", "依指示進入停車場": "Vào bãi đỗ xe theo chỉ dẫn", "在路中央停車": "Đỗ xe giữa đường", "忽略標誌": "Bỏ qua biển báo", "逆向進入": "Vào ngược chiều", "行人穿越道": "Vạch qua đường cho người đi bộ", "地下道": "Hầm đi bộ", "所有車輛皆可使用": "Mọi loại xe đều được dùng", "可臨時停車": "Được dừng xe tạm thời", "可逆向行駛": "Được đi ngược chiều", "非大客車應改走允許的車道": "Xe không phải xe buýt lớn phải đi làn được phép", "依箭頭指示左轉": "Rẽ trái theo mũi tên", "繼續直行": "Tiếp tục đi thẳng", "立即右轉": "Rẽ phải ngay", "停在路中央": "Dừng giữa đường", "減速讓路": "Giảm tốc và nhường đường", "原地停車": "Đỗ xe tại chỗ", "立即迴轉": "Quay đầu ngay", "只在攝影機前減速": "Chỉ giảm tốc trước camera", "跟著前車速度行駛": "Chạy theo tốc độ xe phía trước", "持續遵守速限、號誌與標線": "Luôn tuân thủ tốc độ, đèn và vạch kẻ đường", "遮住車牌再通過": "Che biển số rồi đi qua", "接近閃光紅燈路口時，最安全的做法是？": "Khi đến gần giao lộ có đèn đỏ nhấp nháy, cách an toàn nhất là gì?", "減速後直接通過": "Giảm tốc rồi đi thẳng qua", "完全停車，確認安全後再開": "Dừng hẳn, thấy an toàn rồi mới đi", "跟著前車通過": "Đi theo xe phía trước", "按喇叭後通過": "Bấm còi rồi đi qua", "行人綠燈剛亮，但仍有轉彎車時，應如何通過？": "Đèn xanh cho người đi bộ vừa bật nhưng vẫn có xe đang rẽ. Nên qua đường thế nào?", "立刻跑過馬路": "Chạy ngay qua đường", "站在車道中央": "Đứng giữa làn xe", "只看號誌不看車": "Chỉ nhìn đèn, không nhìn xe", "先看左右，確認車輛停讓再通過": "Nhìn hai bên, chắc chắn xe đã dừng nhường rồi mới qua", "騎機車遇到禁止機器腳踏車進入標誌時，應如何處理？": "Đi xe máy gặp biển cấm xe máy vào thì nên làm gì?", "牽著機車進入": "Dắt xe máy vào", "關閉引擎後滑行": "Tắt máy rồi thả trôi xe", "改走允許機車通行的道路": "Đi đường khác cho phép xe máy", "從標誌旁繞過去": "Đi vòng qua bên cạnh biển", "看到禁止臨時停車標誌時，最適當的做法是？": "Khi thấy biển cấm dừng xe tạm thời, cách phù hợp nhất là gì?", "繼續尋找合法停車或上下客地點": "Tìm tiếp chỗ hợp pháp để đỗ hoặc đón trả khách", "開警示燈即可暫停": "Bật đèn cảnh báo là được dừng", "駕駛留在車內就能停": "Người lái ở lại trong xe là được dừng", "只停一分鐘不算違規": "Chỉ dừng một phút thì không vi phạm", "雨天看到路滑標誌時，最安全的做法是？": "Trời mưa, thấy biển đường trơn, cách an toàn nhất là gì?", "減速、拉長車距並平穩操作": "Giảm tốc, giữ khoảng cách xa hơn và lái êm", "緊跟前車減少空隙": "Bám sát xe phía trước", "急煞測試抓地力": "Phanh gấp để thử độ bám đường", "快速通過濕滑路段": "Đi nhanh qua đoạn đường trơn", "白天進入隧道前，駕駛應該做什麼？": "Ban ngày, trước khi vào hầm, người lái nên làm gì?", "關閉車燈節省電力": "Tắt đèn xe để tiết kiệm điện", "開啟車燈並保持安全距離": "Bật đèn xe và giữ khoảng cách an toàn", "加速適應黑暗": "Tăng tốc để quen với bóng tối", "停在隧道入口": "Dừng ở cửa hầm", "行駛陡降坡時，應如何控制車速？": "Khi xuống dốc đứng, nên kiểm soát tốc độ thế nào?", "提前減速並使用適當檔位控制車速": "Giảm tốc sớm và dùng số phù hợp để giữ tốc độ", "空檔滑行比較省油": "Để số không thả trôi cho tiết kiệm xăng", "持續重踩煞車到底": "Đạp phanh hết cỡ liên tục", "加速快速離開坡道": "Tăng tốc để nhanh ra khỏi dốc", "看到車道管制號誌時，應如何選擇車道？": "Khi thấy đèn điều khiển làn đường, nên chọn làn thế nào?", "挑車少的車道即可": "Chọn làn ít xe là được", "依號誌使用開放車道": "Đi làn đang mở theo đèn báo", "跟著大型車走": "Đi theo xe lớn", "臨時跨越多個車道": "Bất ngờ cắt qua nhiều làn", "行人在斑馬線上享有？": "Người đi bộ trên vạch qua đường có quyền gì?", "需等車": "Phải chờ xe", "優先通行權": "Quyền được ưu tiên đi trước", "無規定": "Không có quy định", "只限夜間": "Chỉ vào ban đêm", "騎機車人行道罰款？": "Đi xe máy trên vỉa hè bị phạt bao nhiêu?", "300元": "300 Đài tệ", "600–1,800元": "600–1.800 Đài tệ", "2,400元": "2.400 Đài tệ", "3,600元": "3.600 Đài tệ", "不繳罰單會如何？": "Không nộp phạt thì sẽ thế nào?", "不用管": "Không cần quan tâm", "申請免罰": "Xin miễn phạt", "再等30天": "Chờ thêm 30 ngày", "罰款提高、強制執行": "Tiền phạt tăng và bị cưỡng chế thi hành", "出發前應檢查哪些？": "Trước khi đi nên kiểm tra những gì?", "只查油量": "Chỉ kiểm tra xăng", "只查輪胎": "Chỉ kiểm tra lốp xe", "只查燈光": "Chỉ kiểm tra đèn", "煞車、輪胎、油量、燈光": "Phanh, lốp xe, xăng và đèn", "緊急需用手機時應？": "Khi cần dùng điện thoại gấp thì nên làm gì?", "邊騎邊講": "Vừa chạy vừa nói", "用耳機繼續騎": "Dùng tai nghe và chạy tiếp", "放慢速度再用": "Chạy chậm lại rồi dùng", "完全停車再使用": "Dừng hẳn xe rồi mới dùng", "後座沒戴安全帽，罰誰？": "Người ngồi sau không đội mũ bảo hiểm thì phạt ai?", "不會罰": "Không ai bị phạt", "罰騎士500元": "Phạt người lái 500 Đài tệ", "只罰口頭警告": "Chỉ bị nhắc nhở", "罰騎士3,000元": "Phạt người lái 3.000 Đài tệ", "安全帽沒扣好扣環，罰款？": "Đội mũ bảo hiểm nhưng không cài quai bị phạt bao nhiêu?", "不罰款": "Không bị phạt", "100元": "100 Đài tệ", "500元": "500 Đài tệ", "3,000元": "3.000 Đài tệ", "坐酒駕者的車，乘客罰款？": "Ngồi trên xe của người lái đã uống rượu bia, hành khách bị phạt bao nhiêu?", "1,200元": "1.200 Đài tệ", "6,000–15,000元": "6.000–15.000 Đài tệ"};
+    function setGameText(el, zh) {
+        if (GAME_VI[zh]) setBilingual(el, { zh, vi: GAME_VI[zh] });
+        else el.innerText = zh;
+    }
 
     // 中文在上、越南語在下
     function setBilingual(el, text) {
