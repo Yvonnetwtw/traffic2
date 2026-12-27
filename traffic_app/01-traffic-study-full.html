@@ -1245,6 +1245,7 @@
                 </label>
                 <div class="identity-error" id="identity-error"></div>
                 <button class="login-next-btn" type="submit">Tiếp tục 下一步</button>
+                <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#64748b;text-align:center"><span lang="vi">Luyện tập về an toàn giao thông và nếp sống, không ảnh hưởng đến điểm số.</span><br>交通安全與生活常規練習，不影響成績。</p>
             </form>
         </div>
     </div>
@@ -1567,7 +1568,9 @@
     const STUDY_ID = 'EXP1';
     const GROUP_ORDER = 'BBAABAABBBABAAABBBBABAABAABBABAAAABBBABA';
     // 老師實測用：會留紀錄，分析時排除，做完可以重來
-    const TEACHER_CODES = { S46: 'B', S48: 'A' };
+    const TEACHER_CODES = { T1: 'A', T2: 'B', S46: 'B', S48: 'A' };
+    // 學生備用：學號登不進去時用，會算進結果
+    const SPARE_CODES = { R01: 'A', R02: 'B', R03: 'A', R04: 'B', R05: 'A', R06: 'B' };
     // 作答後到對手行動前的時間（毫秒），兩組相同；之後由學生自己點骰子進入下一題。
     const FEEDBACK_MS = 3500;
     // A 組在每關結束時點選回答一次反思問題，並可自由寫一句話（選填，不計分）；B 組沒有。
@@ -1635,6 +1638,7 @@
         const test = text.match(/^TEST([AB])$/);
         if (test) return { code: text, group: test[1], isTest: true, isTeacher: true };
         if (TEACHER_CODES[text]) return { code: text, group: TEACHER_CODES[text], isTest: false, isTeacher: true };
+        if (SPARE_CODES[text]) return { code: text, group: SPARE_CODES[text], isTest: false, isTeacher: false };
         const match = text.match(/^C15300(\d{2})$/);
         const group = match && GROUP_ORDER[Number(match[1]) - 1];
         return group ? { code: text, group, isTest: false, isTeacher: false } : null;
@@ -2977,6 +2981,21 @@ function handleTimeOut() {
         showFeedback(`🎲 ${diceValue} → Get it right to move!`, 'neutral', '答對即可前進！');
     }
 
+    const TAIWAN_VOICES = [/hsiao-?chen|曉臻/i, /ya-?ting|雅婷/i, /hsiao-?yu|曉雨/i, /mei-?jia|美佳/i, /hanhan/i, /google/i];
+    const MALE_VOICES = /yun-?jhe|雲哲|zhiwei|志威/i;
+
+    function pickTaiwanVoice(voices) {
+        const taiwan = voices.filter(v => /^(zh|cmn)[-_](hant[-_])?(tw|twn)(?![a-z])/i.test(v.lang));
+        for (const name of TAIWAN_VOICES) {
+            const found = taiwan.find(v => name.test(v.name));
+            if (found) return found;
+        }
+        return taiwan.find(v => !MALE_VOICES.test(v.name)) || taiwan[0] || null;
+    }
+
+    // Some browsers load their voices only after the first request.
+    if ('speechSynthesis' in window) window.speechSynthesis.getVoices();
+
     function playWord() {
         if ('speechSynthesis' in window && vocabularyList.length > 0) {
             const q = vocabularyList[state.currentWordIndex];
@@ -2984,7 +3003,10 @@ function handleTimeOut() {
             if (!word) return;
             window.speechSynthesis.cancel();
             const utterance = new SpeechSynthesisUtterance(word);
-            utterance.lang = 'zh-TW'; utterance.rate = 0.9; window.speechSynthesis.speak(utterance);
+            utterance.lang = 'zh-TW'; utterance.rate = 0.85;
+            const voice = pickTaiwanVoice(window.speechSynthesis.getVoices());
+            if (voice) utterance.voice = voice;
+            window.speechSynthesis.speak(utterance);
         }
     }
 
